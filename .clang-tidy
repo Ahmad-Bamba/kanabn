@@ -1,0 +1,32 @@
+---
+# Enable all core checks, then selectively disable noisy ones
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  cppcoreguidelines-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  -bugprone-assignment-in-if-condition,
+  -cppcoreguidelines-owning-memory,
+  -modernize-use-trailing-return-type
+
+# Treat all enabled warnings as compilation errors
+WarningsAsErrors: '*'
+
+# Configure specific check behaviors
+CheckOptions:
+  # Optimize pass-by-value for complex types
+  - key:             performance-unnecessary-value-param.AllowedTypes
+    value:           ''
+    
+  # Enforce smart pointers over raw management
+  - key:             cppcoreguidelines-no-malloc.Allocations
+    value:           'malloc,calloc'
+  - key:             cppcoreguidelines-no-malloc.Deallocations
+    value:           'free'
+
+  # Allow solo =default destructors for interfaces
+  - key:             cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor
+  - value:           'true'

@@ -1,0 +1,208 @@
+{
+    "version": 9,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 30,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}/",
+            "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+            "cacheVariables": {
+                "FTXUI_BUILD_MODULES": "ON"
+            }
+        },
+        {
+            "name": "debug",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "abKanban_ENABLE_TESTING": "ON"
+            }
+        },
+        {
+            "name": "release",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "base-windows",
+            "hidden": true,
+            "inherits": "base",
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "name": "base-nix",
+            "hidden": true,
+            "inherits": "base",
+            "condition": {
+                "type": "inList",
+                "string": "${hostSystemName}",
+                "list": [
+                    "Linux",
+                    "Darwin"
+                ]
+            }
+        },
+        {
+            "name": "windows-msvc",
+            "displayName": "Windows Visual Studio C++",
+            "inherits": [
+                "base-windows",
+                "release"
+            ],
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "cl.exe",
+                "CMAKE_CXX_COMPILER": "cl.exe"
+            }
+        },
+        {
+            "name": "windows-msvc-debug",
+            "displayName": "Windows Visual Studio C++ (Debug)",
+            "inherits": [
+                "base-windows",
+                "debug"
+            ],
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "cl.exe",
+                "CMAKE_CXX_COMPILER": "cl.exe"
+            },
+            "environment": {
+                "CC": "cl.exe",
+                "CXX": "cl.exe"
+            }
+        },
+        {
+            "name": "windows-clang",
+            "displayName": "Windows Clang",
+            "inherits": [
+                "base-windows",
+                "release"
+            ],
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++"
+            },
+            "environment": {
+                "CC": "clang",
+                "CXX": "clang++"
+            }
+        },
+        {
+            "name": "windows-clang-debug",
+            "displayName": "Windows Clang (Debug)",
+            "inherits": [
+                "base-windows",
+                "debug"
+            ],
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++"
+            },
+            "environment": {
+                "CC": "clang",
+                "CXX": "clang++"
+            }
+        },
+        {
+            "name": "nix-gcc",
+            "displayName": "Linux/MacOS GCC",
+            "inherits": [
+                "base-nix",
+                "release"
+            ],
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++"
+            },
+            "environment": {
+                "CC": "gcc",
+                "CXX": "g++"
+            }
+        },
+        {
+            "name": "nix-gcc-debug",
+            "displayName": "Linux/MacOS GCC (Debug)",
+            "inherits": [
+                "base-nix",
+                "release"
+            ],
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++"
+            },
+            "environment": {
+                "CC": "gcc",
+                "CXX": "g++"
+            }
+        },
+        {
+            "name": "nix-clang",
+            "displayName": "Linux/MacOS Clang",
+            "inherits": [
+                "base-nix",
+                "release"
+            ],
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++"
+            },
+            "environment": {
+                "CC": "clang",
+                "CXX": "clang++"
+            }
+        },
+        {
+            "name": "nix-clang-debug",
+            "displayName": "Linux/MacOS Clang (Debug)",
+            "inherits": [
+                "base-nix",
+                "debug"
+            ],
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++"
+            },
+            "environment": {
+                "CC": "clang",
+                "CXX": "clang++"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "nix-clang-release",
+            "description": "",
+            "displayName": "Linux/MacOS Clang (Release)",
+            "configurePreset": "nix-clang"
+        },
+        {
+            "name": "nix-clang-debug",
+            "description": "",
+            "displayName": "Linux/MacOS Clang (Debug)",
+            "configurePreset": "nix-clang-debug"
+        },
+        {
+            "name": "nix-gcc-release",
+            "description": "",
+            "displayName": "Linux/MacOS GCC (Release)",
+            "configurePreset": "nix-gcc"
+        },
+        {
+            "name": "nix-gcc-debug",
+            "description": "",
+            "displayName": "Linux/MacOS GCC (Debug)",
+            "configurePreset": "nix-gcc-debug"
+        }
+    ]
+}
